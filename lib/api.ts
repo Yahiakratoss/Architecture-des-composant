@@ -64,8 +64,14 @@ export const authApi = {
       body: JSON.stringify({ username, password }),
     })
     if (!res.ok) {
-      const error = await res.json()
-      throw new Error(error.message || "Erreur de connexion")
+      let errorMessage = `Erreur ${res.status}: ${res.statusText}`
+      try {
+        const errorData = await res.json()
+        errorMessage = errorData.message || errorMessage
+      } catch (e) {
+        // Response doesn't have JSON body, use status text
+      }
+      throw new Error(errorMessage)
     }
     return res.json()
   },
@@ -77,8 +83,14 @@ export const authApi = {
       body: JSON.stringify({ oldPassword, newPassword }),
     })
     if (!res.ok) {
-      const error = await res.json()
-      throw new Error(error.message || "Erreur de changement de mot de passe")
+      let errorMessage = `Erreur ${res.status}: ${res.statusText}`
+      try {
+        const errorData = await res.json()
+        errorMessage = errorData.message || errorMessage
+      } catch (e) {
+        // Response doesn't have JSON body
+      }
+      throw new Error(errorMessage)
     }
   },
 }
@@ -92,8 +104,14 @@ export const agentApi = {
       body: JSON.stringify(client),
     })
     if (!res.ok) {
-      const error = await res.json()
-      throw new Error(error.message || "Erreur de création du client")
+      let errorMessage = `Erreur ${res.status}: ${res.statusText}`
+      try {
+        const errorData = await res.json()
+        errorMessage = errorData.message || errorMessage
+      } catch (e) {
+        // Response doesn't have JSON body
+      }
+      throw new Error(errorMessage)
     }
     return res.json()
   },
@@ -123,8 +141,14 @@ export const agentApi = {
       body: JSON.stringify(compte),
     })
     if (!res.ok) {
-      const error = await res.json()
-      throw new Error(error.message || "Erreur de création du compte")
+      let errorMessage = `Erreur ${res.status}: ${res.statusText}`
+      try {
+        const errorData = await res.json()
+        errorMessage = errorData.message || errorMessage
+      } catch (e) {
+        // Response doesn't have JSON body
+      }
+      throw new Error(errorMessage)
     }
     return res.json()
   },
@@ -193,8 +217,14 @@ export const clientApi = {
       body: JSON.stringify(virement),
     })
     if (!res.ok) {
-      const error = await res.json()
-      throw new Error(error.message || "Erreur de virement")
+      let errorMessage = `Erreur ${res.status}: ${res.statusText}`
+      try {
+        const errorData = await res.json()
+        errorMessage = errorData.message || errorMessage
+      } catch (e) {
+        // Response doesn't have JSON body
+      }
+      throw new Error(errorMessage)
     }
     return res.json()
   },

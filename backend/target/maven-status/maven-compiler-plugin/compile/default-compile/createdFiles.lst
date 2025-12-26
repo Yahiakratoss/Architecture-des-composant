@@ -10,6 +10,7 @@ com\ebank\dto\AuthRequest.class
 com\ebank\EbankApplication.class
 com\ebank\aspect\LoggingAspect.class
 com\ebank\entity\Compte$TypeCompte.class
+com\ebank\config\DataInitializer.class
 com\ebank\repository\OperationRepository.class
 com\ebank\service\OperationService.class
 com\ebank\dto\AuthResponse.class
